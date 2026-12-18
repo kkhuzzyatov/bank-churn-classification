@@ -26,6 +26,7 @@ Pearson correlation coefficients were calculated between numerical features and 
 | EstimatedSalary | 0.018827 |
 
 These coefficients were used as initial feature weights.
+
 ### 2. Initial Classifier
 
 `train_0.py`
@@ -38,6 +39,7 @@ PredictedExited = int(Score >= 0)
 ```
 
 **Training accuracy: 21.18%**
+
 ### 3. Feature Standardization
 
 `train_1.py`
@@ -50,6 +52,7 @@ Score += NormalizedFeature * weight
 ```
 
 **Training accuracy: 66.24% (+45.06 pp)**
+
 ### 4. Threshold Optimization
 
 `train_2.py`
@@ -62,6 +65,7 @@ PredictedExited = int(Score >= threshold)
 
 - Optimal threshold: **0.65**
 - Training accuracy: **81.81% (+15.57 pp)**
+
 ### 5. Categorical Feature Integration
 
 `train_3.py`
@@ -78,6 +82,40 @@ A two-dimensional grid search was performed to jointly optimize the categorical 
 - Optimal threshold: **0.71**
 - Training accuracy: **82.39% (+0.58 pp)**
 
+### 6. Nonlinear Feature Engineering
+
+`NumOfProducts_relationships_investigation.py`, `train_4.py`
+
+Further exploratory analysis revealed a non-monotonic relationship between the number of banking products and customer churn.
+
+| NumOfProducts | Churn rate | Customers |
+|---:|---:|---:|
+| 1 | 34.71% | 77,374 |
+| 2 | 6.04% | 84,291 |
+| 3 | 88.25% | 2,894 |
+| 4 | 87.58% | 475 |
+
+Customers using two banking products exhibited the lowest churn rate, while customers using three or four products exhibited substantially higher churn rates.
+
+Since this relationship could not be adequately represented by a single linear correlation coefficient, `NumOfProducts` was removed from the linear numerical score and represented by a dedicated nonlinear component.
+
+The resulting model combines three score components:
+
+```python
+Score = (
+    beta * LinearNumericScore
+    + alpha * CategoricalScore
+    + NumOfProductsScore
+)
+```
+
+A three-dimensional grid search was performed to jointly optimize alpha, beta and the classification threshold.
+
+- Optimal alpha: **0.50**
+- Optimal beta: **1.50**
+- Optimal threshold: **1.50**
+- Training accuracy: **84.17% (+1.78 pp)**
+
 ## Experimental Results
 
 | Version | Methodology | Training accuracy | Improvement |
@@ -87,3 +125,4 @@ A two-dimensional grid search was performed to jointly optimize the categorical 
 | V1 | Feature standardization | 66.24% | +45.06 pp |
 | V2 | Threshold optimization | 81.81% | +15.57 pp |
 | V3 | Categorical feature integration | 82.39% | +0.58 pp |
+| V4 | Nonlinear feature engineering | **84.17%** | +1.78 pp |
