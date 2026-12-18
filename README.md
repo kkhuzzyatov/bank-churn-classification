@@ -62,6 +62,21 @@ PredictedExited = int(Score >= threshold)
 
 - Optimal threshold: **0.65**
 - Training accuracy: **81.81% (+15.57 pp)**
+### 5. Categorical Feature Integration
+
+`train_3.py`
+
+`Geography` and `Gender` were transformed using one-hot encoding. Their standardized values and correlation coefficients were used to calculate a separate categorical score.
+
+```python
+Score = NumericScore + alpha * CategoricalScore
+```
+
+A two-dimensional grid search was performed to jointly optimize the categorical weighting coefficient and classification threshold.
+
+- Optimal alpha: **0.40**
+- Optimal threshold: **0.71**
+- Training accuracy: **82.39% (+0.58 pp)**
 
 ## Experimental Results
 
@@ -71,3 +86,4 @@ PredictedExited = int(Score >= threshold)
 | V0 | Correlation-based classifier | 21.18% | — |
 | V1 | Feature standardization | 66.24% | +45.06 pp |
 | V2 | Threshold optimization | 81.81% | +15.57 pp |
+| V3 | Categorical feature integration | 82.39% | +0.58 pp |
