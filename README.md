@@ -38,6 +38,18 @@ PredictedExited = int(Score >= 0)
 ```
 
 **Training accuracy: 21.18%**
+### 3. Feature Standardization
+
+`train_1.py`
+
+Z-score standardization was introduced to make numerical feature scales comparable.
+
+```python
+NormalizedFeature = (feature - mean) / std
+Score += NormalizedFeature * weight
+```
+
+**Training accuracy: 66.24% (+45.06 pp)**
 
 ## Experimental Results
 
@@ -45,3 +57,4 @@ PredictedExited = int(Score >= 0)
 |---|---|---:|---:|
 | Baseline | Majority-class prediction | 78.82% | — |
 | V0 | Correlation-based classifier | 21.18% | — |
+| V1 | Feature standardization | 66.24% | +45.06 pp |
