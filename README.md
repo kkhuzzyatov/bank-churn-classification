@@ -50,6 +50,18 @@ Score += NormalizedFeature * weight
 ```
 
 **Training accuracy: 66.24% (+45.06 pp)**
+### 4. Threshold Optimization
+
+`train_2.py`
+
+The fixed classification threshold was replaced with an optimized threshold. Grid search was performed over the range `[-1, 2)` with a step of `0.01` to maximize training accuracy.
+
+```python
+PredictedExited = int(Score >= threshold)
+```
+
+- Optimal threshold: **0.65**
+- Training accuracy: **81.81% (+15.57 pp)**
 
 ## Experimental Results
 
@@ -58,3 +70,4 @@ Score += NormalizedFeature * weight
 | Baseline | Majority-class prediction | 78.82% | — |
 | V0 | Correlation-based classifier | 21.18% | — |
 | V1 | Feature standardization | 66.24% | +45.06 pp |
+| V2 | Threshold optimization | 81.81% | +15.57 pp |
