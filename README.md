@@ -26,3 +26,22 @@ Pearson correlation coefficients were calculated between numerical features and 
 | EstimatedSalary | 0.018827 |
 
 These coefficients were used as initial feature weights.
+### 2. Initial Classifier
+
+`train_0.py`
+
+The initial model calculated a weighted sum of numerical features using their correlation coefficients.
+
+```python
+Score = sum(feature * weight for feature, weight in pairs)
+PredictedExited = int(Score >= 0)
+```
+
+**Training accuracy: 21.18%**
+
+## Experimental Results
+
+| Version | Methodology | Training accuracy | Improvement |
+|---|---|---:|---:|
+| Baseline | Majority-class prediction | 78.82% | — |
+| V0 | Correlation-based classifier | 21.18% | — |
